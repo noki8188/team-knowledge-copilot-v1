@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }}</title>
+    <style>
+      :root {
+        --bg: #f2ecdf;
+        --paper: #fefbf3;
+        --panel: rgba(255, 251, 243, 0.86);
+        --ink: #1d2b28;
+        --muted: #5f6d68;
+        --accent: #0f766e;
+        --accent-2: #c97a2b;
+        --line: rgba(29, 43, 40, 0.12);
+        --shadow: 0 18px 40px rgba(29, 43, 40, 0.08);
+      }
+      body {
+        margin: 0;
+        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        background:
+          radial-gradient(circle at top left, rgba(201, 122, 43, 0.18), transparent 28%),
+          radial-gradient(circle at top right, rgba(15, 118, 110, 0.2), transparent 30%),
+          linear-gradient(180deg, #fbf7ef, var(--bg));
+        color: var(--ink);
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 32px 20px 60px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid var(--line);
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.35fr 0.95fr;
+        gap: 22px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        background: linear-gradient(135deg, rgba(255, 253, 248, 0.96), rgba(242, 239, 232, 0.88));
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+        margin-top: 22px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+      }
+      h1, h2, h3 { margin-top: 0; }
+      h1 {
+        font-size: clamp(2.5rem, 4vw, 4.6rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        margin: 16px 0;
+        max-width: 9ch;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-bottom: 0.8rem;
+      }
+      ul { padding-left: 18px; }
+      li { margin: 8px 0; }
+      .muted { color: var(--muted); }
+      code {
+        background: #ece7db;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .hero-copy p {
+        font-size: 1.05rem;
+        max-width: 60ch;
+      }
+      .accent {
+        color: var(--accent);
+      }
+      .hero-panel {
+        display: grid;
+        gap: 14px;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .stat {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid var(--line);
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.8rem;
+        margin-bottom: 4px;
+      }
+      .kicker {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: white;
+        background: var(--ink);
+        border: none;
+        cursor: pointer;
+        font: inherit;
+      }
+      .button.secondary {
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--line);
+      }
+      .playground {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 22px;
+      }
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+      label {
+        display: block;
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      textarea,
+      input[type="file"] {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--ink);
+        font: inherit;
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .result {
+        min-height: 150px;
+        white-space: pre-wrap;
+        background: rgba(29, 43, 40, 0.04);
+        border-radius: 14px;
+        padding: 14px;
+        border: 1px dashed rgba(29, 43, 40, 0.14);
+      }
+      .timeline li {
+        padding-bottom: 10px;
+        border-bottom: 1px dashed rgba(29, 43, 40, 0.12);
+      }
+      .timeline li:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(15, 118, 110, 0.1);
+        color: var(--accent);
+        font-size: 0.82rem;
+      }
+      .notes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 22px;
+      }
+      .note {
+        padding: 18px;
+        border-radius: 20px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.55));
+        border: 1px solid var(--line);
+      }
+      .small {
+        font-size: 0.92rem;
+      }
+      @media (max-width: 900px) {
+        .hero,
+        .playground,
+        .notes {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">FastAPI + FAISS + SQLite + Resume-ready AI tooling</span>
+          <h1>Ground your team answers in <span class="accent">real documents</span>.</h1>
+          <p class="muted">Team Knowledge Copilot turns internal docs into searchable knowledge, citation-based answers, and same-day work reports that feel like a real internal product, not a toy demo.</p>
+          <div class="cta-row">
+            <a class="button" href="/docs">Open API Docs</a>
+            <a class="button secondary" href="https://github.com" target="_blank" rel="noreferrer">Publish to GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="kicker">Indexed documents</span>
+              <strong>{{ stats.documents }}</strong>
+              <span class="small muted">Supported: PDF, Markdown, TXT</span>
+            </div>
+            <div class="stat">
+              <span class="kicker">Q&A sessions</span>
+              <strong>{{ stats.chats }}</strong>
+              <span class="small muted">Grounded by retrieved chunks</span>
+            </div>
+            <div class="stat">
+              <span class="kicker">Generated reports</span>
+              <strong>{{ stats.reports }}</strong>
+              <span class="small muted">Saved for same-day summaries</span>
+            </div>
+            <div class="stat">
+              <span class="kicker">Visible chunks</span>
+              <strong>{{ stats.chunks }}</strong>
+              <span class="small muted">From the latest indexed files</span>
+            </div>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <span class="pill">Resume Angle</span>
+            <p class="small" style="margin-bottom: 0;">Showcases document ingestion, retrieval, grounded generation, lightweight product UI, and CI-ready Python backend work in one repository.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="playground">
+        <article class="card stack">
+          <div>
+            <span class="pill">Interactive Demo</span>
+            <h2>Try the core workflow</h2>
+            <p class="muted">Upload a file, ask a question, then generate a report without leaving the landing page.</p>
+          </div>
+
+          <form id="upload-form" class="stack">
+            <div>
+              <label for="file">1. Upload a knowledge file</label>
+              <input id="file" name="file" type="file" accept=".pdf,.md,.txt" required />
+            </div>
+            <button class="button" type="submit">Upload document</button>
+          </form>
+
+          <form id="chat-form" class="stack">
+            <div>
+              <label for="question">2. Ask a grounded question</label>
+              <textarea id="question" name="question" placeholder="What does the onboarding guide say about release reviews?" required></textarea>
+            </div>
+            <button class="button" type="submit">Run Q&A</button>
+          </form>
+
+          <form id="report-form" class="stack">
+            <div>
+              <label for="extra_notes">3. Generate a daily report</label>
+              <textarea id="extra_notes" name="extra_notes" placeholder="Optional notes to include in the report"></textarea>
+            </div>
+            <button class="button" type="submit">Create report</button>
+          </form>
+        </article>
+
+        <article class="card stack">
+          <div>
+            <span class="pill" style="background: rgba(201, 122, 43, 0.12); color: var(--accent-2);">Live Output</span>
+            <h2>Response preview</h2>
+            <p class="muted">This panel shows the raw API response so recruiters and reviewers can see the product behavior immediately.</p>
+          </div>
+          <div id="result" class="result">Ready. Upload a document to start the workflow.</div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Recent Documents</h2>
+          <ul class="timeline">
+            {% for doc in documents %}
+            <li><strong>{{ doc.filename }}</strong> <span class="muted">({{ doc.chunk_count }} chunks, {{ doc.status }})</span></li>
+            {% else %}
+            <li class="muted">No documents uploaded yet.</li>
+            {% endfor %}
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Recent Q&A</h2>
+          <ul class="timeline">
+            {% for chat in chats %}
+            <li><strong>{{ chat.question }}</strong><br /><span class="muted">{{ chat.answer[:140] }}...</span></li>
+            {% else %}
+            <li class="muted">No chat history yet.</li>
+            {% endfor %}
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Recent Reports</h2>
+          <ul class="timeline">
+            {% for report in reports %}
+            <li><strong>{{ report.report_date }}</strong><br /><span class="muted">{{ report.content[:140] }}...</span></li>
+            {% else %}
+            <li class="muted">No reports generated yet.</li>
+            {% endfor %}
+          </ul>
+        </article>
+      </section>
+
+      <section class="notes">
+        <article class="note">
+          <h3>Upload</h3>
+          <p class="small muted"><code>POST /documents/upload</code></p>
+          <p class="small">Parses PDF, Markdown, or TXT files, chunks them, embeds them, and stores metadata for retrieval.</p>
+        </article>
+        <article class="note">
+          <h3>Answer</h3>
+          <p class="small muted"><code>POST /chat</code></p>
+          <p class="small">Returns a grounded answer with citations and falls back safely when evidence is insufficient.</p>
+        </article>
+        <article class="note">
+          <h3>Report</h3>
+          <p class="small muted"><code>POST /reports/daily</code></p>
+          <p class="small">Builds a same-day summary from Q&A activity and optional user notes for internal reporting workflows.</p>
+        </article>
+      </section>
+    </main>
+    <script>
+      const result = document.getElementById("result");
+
+      function render(data) {
+        result.textContent = JSON.stringify(data, null, 2);
+      }
+
+      function renderError(message) {
+        result.textContent = `Request failed:\n${message}`;
+      }
+
+      document.getElementById("upload-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const response = await fetch("/documents/upload", { method: "POST", body: formData });
+        const data = await response.json();
+        if (!response.ok) {
+          renderError(data.detail || "Upload failed");
+          return;
+        }
+        render(data);
+      });
+
+      document.getElementById("chat-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const question = document.getElementById("question").value;
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          renderError(data.detail || "Chat failed");
+          return;
+        }
+        render(data);
+      });
+
+      document.getElementById("report-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const extraNotes = document.getElementById("extra_notes").value;
+        const response = await fetch("/reports/daily", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ extra_notes: extraNotes || null })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          renderError(data.detail || "Report generation failed");
+          return;
+        }
+        render(data);
+      });
+    </script>
+  </body>
+</html>
